@@ -1,16 +1,20 @@
 <html>
 <head><title>WWW.HACKER199.COM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{background:black;color:#00ff00;font-family:monospace;text-align:center;overflow:hidden}
+body{background:black;color:#00ff00;font-family:monospace;text-align:center;margin:0;overflow-x:hidden}
 canvas{position:fixed;top:0;left:0;z-index:-1}
-.box{border:2px solid #00ff00;margin:50px auto;padding:20px;width:85%;background:rgba(0,0,0,0.8);box-shadow:0 0 20px #00ff00}
+.box{border:2px solid #00ff00;margin:20px auto;padding:20px;width:88%;background:rgba(0,0,0,0.85);box-shadow:0 0 20px #00ff00;border-radius:10px}
+.logo{font-size:50px}
 input{padding:12px;margin:8px;width:80%;background:black;color:#00ff00;border:1px solid #00ff00;text-align:center}
-button{padding:12px 30px;background:#00ff00;color:black;font-weight:bold;border:none;cursor:pointer}
+button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:none;cursor:pointer;margin:5px;border-radius:5px}
+.tool{border:1px dashed #00ff00;padding:15px;margin:15px 0;border-radius:8px}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="box">
+<div class="logo">💀</div>
 <h1>🔥 WWW.HACKER199.COM 🔥</h1>
 <h3>Welcome To MISTER Hacking Lab</h3>
 <p>Ethical Hacking Learning Lab - By Hacker199</p>
@@ -20,14 +24,29 @@ button{padding:12px 30px;background:#00ff00;color:black;font-weight:bold;border:
 <input id="p" type="password" placeholder="Password"><br>
 <button onclick="login()">LOGIN</button>
 <p id="msg"></p>
-<p>Demo Only - No Real Password Saved</p>
+<hr>
+<h2>🛠️ HACKER TOOLS</h2>
+<div class="tool">
+<h3>🔑 Password Generator</h3>
+<p id="pass">Click Generate</p>
+<button onclick="genPass()">GENERATE</button>
+</div>
+<div class="tool">
+<h3>🌐 My IP Checker</h3>
+<p id="ip">Click Check</p>
+<button onclick="checkIP()">CHECK MY IP</button>
+</div>
+<p>Demo Only - For Learning</p>
 </div>
 <script>
 var c=document.getElementById("c");var ctx=c.getContext("2d");c.height=window.innerHeight;c.width=window.innerWidth;
 var chars="01HACKER199";var drops=[];for(var i=0;i<100;i++)drops[i]=1;
 function draw(){ctx.fillStyle="rgba(0,0,0,0.05)";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#0F0";ctx.font="16px monospace";for(var i=0;i<drops.length;i++){var t=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(t,i*16,drops[i]*16);if(drops[i]*16>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}}setInterval(draw,33);
 function login(){var u=document.getElementById("u").value;document.getElementById("msg").innerHTML="✅ ACCESS GRANTED! Welcome "+u+"<br>Demo Login Successful!";}
+function genPass(){var s="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$";var p="";for(var i=0;i<12;i++)p+=s[Math.floor(Math.random()*s.length)];document.getElementById("pass").innerHTML="🔑 "+p;}
+function checkIP(){fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(d=>{document.getElementById("ip").innerHTML="🌐 Your IP: "+d.ip}).catch(()=>{document.getElementById("ip").innerHTML="IP Check Failed - Check Internet";});}
 </script>
 </body>
 </html>
+
 
