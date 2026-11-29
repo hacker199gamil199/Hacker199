@@ -4,13 +4,14 @@
 <style>
 body{background:black;color:#00ff00;font-family:monospace;margin:0;text-align:center}
 canvas{position:fixed;top:0;left:0;z-index:-1}
-.box{border:2px solid #00ff00;margin:20px auto;padding:20px;width:88%;background:rgba(0,0,0,0.9);border-radius:10px;box-shadow:0 0 20px #00ff00}
+.box{border:2px solid #00ff00;margin:20px auto;padding:20px;width:88%;background:rgba(0,0,0,0.95);border-radius:10px;box-shadow:0 0 20px #00ff00}
 input{padding:12px;margin:8px;width:80%;background:black;color:#00ff00;border:1px solid #00ff00;text-align:center}
 button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:none;cursor:pointer;margin:5px;border-radius:5px}
-#dash{display:none}
-#menu{display:none;background:#001100;border:1px solid #00ff00;padding:15px;text-align:left}
-.menuBtn{position:fixed;top:10px;left:10px;font-size:28px;background:#00ff00;color:black;padding:5px 12px;cursor:pointer;z-index:99;border-radius:5px}
-.tool{border:1px dashed #00ff00;padding:15px;margin:15px 0;border-radius:8px}
+#dash{display:none;padding-top:55px}
+#menu{display:none;position:fixed;top:50px;left:10px;width:220px;background:#001100;border:2px solid #00ff00;padding:15px;text-align:left;z-index:100;border-radius:10px}
+#menu p{padding:10px;border-bottom:1px solid #003300;cursor:pointer;margin:0}
+#menu p:hover{background:#003300}
+.menuBtn{position:fixed;top:10px;left:10px;font-size:28px;background:#00ff00;color:black;padding:5px 12px;cursor:pointer;z-index:101;border-radius:5px}
 </style>
 </head>
 <body>
@@ -20,8 +21,8 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <h1>🔥 WWW.HACKER199.COM 🔥</h1>
 <h3>Welcome To MISTER Hacking Lab</h3>
 <p>DEMO LOGIN - Real Password Use Korben Na</p>
-<input id="email" placeholder="Demo Email - ex: demo@gmail.com"><br>
-<input id="pass" type="password" placeholder="Demo Password - Jekono Kichu"><br>
+<input id="email" placeholder="Demo Email - demo@gmail.com"><br>
+<input id="pass" type="password" placeholder="Demo Password - 12345"><br>
 <button onclick="doLogin()">LOGIN</button>
 <p id="msg"></p>
 <p style="font-size:12px;color:#888">Demo Only - Password Save Hoy Na</p>
@@ -35,32 +36,56 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <p onclick="showTool('passTool')">🔑 Password Generator</p>
 <p onclick="showTool('ipTool')">🌐 IP Checker</p>
 <p onclick="showTool('qrTool')">📱 QR Generator</p>
+<p onclick="showTool('colorTool')">🎨 Color Picker</p>
+<p onclick="showTool('gameTool')">🎮 Guessing Game</p>
 <p onclick="logout()">🚪 Logout</p>
 </div>
+
 <div class="box" id="home">
 <h2>👋 Welcome To Dashboard!</h2>
 <p id="welcome"></p>
 <p>Status: ✅ ACCESS GRANTED</p>
 <p>Level: Beginner Hacker</p>
-<p>Tools: 3 Active</p>
-<p>Bam Pashe ☰ Te Chap Daw - Shob Tools Paba!</p>
+<p>Tools: 5 Active</p>
+<p>Bam Pashe ☰ Te Chap Daw!</p>
 </div>
+
 <div class="box" id="passTool" style="display:none">
 <h3>🔑 Password Generator</h3>
 <p id="passOut">Click Generate</p>
 <button onclick="genPass()">GENERATE</button>
 </div>
+
 <div class="box" id="ipTool" style="display:none">
 <h3>🌐 My IP Checker</h3>
 <p id="ip">Click Check</p>
 <button onclick="checkIP()">CHECK MY IP</button>
 </div>
+
 <div class="box" id="qrTool" style="display:none">
 <h3>📱 QR Generator</h3>
 <input id="qrText" placeholder="Link / Text Likho"><br>
 <button onclick="genQR()">MAKE QR</button><br>
 <img id="qrImg" style="margin-top:10px;max-width:200px">
 </div>
+
+<div class="box" id="colorTool" style="display:none">
+<h3>🎨 Color Picker</h3>
+<input type="color" id="col" value="#00ff00" style="width:100px;height:50px"><br>
+<p id="colOut">#00ff00</p>
+<button onclick="showColor()">SHOW COLOR</button>
+<div id="colBox" style="width:100px;height:100px;background:#00ff00;margin:10px auto;border:2px solid white"></div>
+</div>
+
+<div class="box" id="gameTool" style="display:none">
+<h3>🎮 Number Guessing Game</h3>
+<p>Ami 1-10 Er Moddhe Ekta Number Vabchi!</p>
+<input id="guess" type="number" placeholder="1-10 Likho"><br>
+<button onclick="checkGuess()">GUESS</button>
+<p id="gameMsg"></p>
+<button onclick="newGame()">NEW GAME</button>
+</div>
+
 </div>
 <script>
 var c=document.getElementById("c");var ctx=c.getContext("2d");c.height=window.innerHeight;c.width=window.innerWidth;
@@ -68,11 +93,15 @@ var chars="01HACKER199";var drops=[];for(var i=0;i<100;i++)drops[i]=1;
 function draw(){ctx.fillStyle="rgba(0,0,0,0.05)";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#0F0";ctx.font="16px monospace";for(var i=0;i<drops.length;i++){var t=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(t,i*16,drops[i]*16);if(drops[i]*16>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}}setInterval(draw,33);
 function doLogin(){var e=document.getElementById("email").value;if(e==""){document.getElementById("msg").innerHTML="⚠️ Email Likho!";return;}document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+e+"<br>Welcome Hacker!";}
 function toggleMenu(){var m=document.getElementById("menu");m.style.display=m.style.display=="block"?"none":"block";}
-function showTool(id){document.getElementById("home").style.display="none";document.getElementById("passTool").style.display="none";document.getElementById("ipTool").style.display="none";document.getElementById("qrTool").style.display="none";document.getElementById(id).style.display="block";document.getElementById("menu").style.display="none";}
+function showTool(id){var ids=["home","passTool","ipTool","qrTool","colorTool","gameTool"];for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).style.display="none";document.getElementById(id).style.display="block";document.getElementById("menu").style.display="none";window.scrollTo(0,0);}
 function logout(){document.getElementById("dash").style.display="none";document.getElementById("loginPage").style.display="block";}
 function genPass(){var s="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$";var p="";for(var i=0;i<12;i++)p+=s[Math.floor(Math.random()*s.length)];document.getElementById("passOut").innerHTML="🔑 "+p;}
 function checkIP(){fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(d=>{document.getElementById("ip").innerHTML="🌐 Your IP: "+d.ip});}
 function genQR(){var t=document.getElementById("qrText").value;if(t=="")t="https://hacker199gamil199.github.io/Hacker199/";document.getElementById("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(t);}
+function showColor(){var v=document.getElementById("col").value;document.getElementById("colOut").innerHTML=v;document.getElementById("colBox").style.background=v;}
+var secret=Math.floor(Math.random()*10)+1;
+function checkGuess(){var g=document.getElementById("guess").value;if(g==secret){document.getElementById("gameMsg").innerHTML="🎉 CORRECT! Tumi Hacker!";}else if(g<secret){document.getElementById("gameMsg").innerHTML="📈 Aro Boro Number!";}else{document.getElementById("gameMsg").innerHTML="📉 Aro Choto Number!";}}
+function newGame(){secret=Math.floor(Math.random()*10)+1;document.getElementById("gameMsg").innerHTML="New Game Start!";document.getElementById("guess").value="";}
 </script>
 </body>
-                  </html>
+  </html>
