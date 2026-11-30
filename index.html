@@ -18,7 +18,7 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 #fakeCallScreen{display:none;background:#111;color:white;padding:30px;border-radius:20px;margin:10px auto;max-width:320px}
 #fakeSmsScreen{display:none;background:white;color:black;padding:15px;border-radius:10px;margin:10px auto;max-width:320px;text-align:left}
 .profilePic{font-size:70px;background:#003300;width:110px;height:110px;border-radius:50%;margin:10px auto;line-height:110px;border:2px solid #00ff00}
-.wifiItem{background:#002200;border:1px solid #00ff00;padding:12px;margin:8px;border-radius:8px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.wifiInfo{background:#002200;border:1px solid #00ff00;padding:12px;margin:8px;border-radius:8px;text-align:left}
 .scanBar{width:90%;height:15px;background:#003300;margin:10px auto;border-radius:10px;overflow:hidden}
 #scanFill{height:100%;width:0%;background:#00ff00;transition:width 0.3s}
 </style>
@@ -46,7 +46,7 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <p onclick="showTool('toolsHub')">🧰 TOOLS</p>
 <p onclick="showTool('gamesHub')">🎮 GAMES</p>
 <p onclick="showTool('prankHub')">🎭 PRANK ZONE</p>
-<p onclick="showTool('wifiTool')">📶 Wi-Fi SCANNER - Notun!</p>
+<p onclick="showTool('wifiTool')">📶 Wi-Fi SCANNER</p>
 <p onclick="logout()">🚪 Logout</p>
 </div>
 
@@ -67,7 +67,7 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <div style="font-size:60px">💀</div>
 <p style="color:#888;font-size:13px">MISTER Hacker199 Lab</p>
 <p style="color:yellow;font-size:13px">Bam ☰ Te Chap Daw - Shob Kichu Oikhane!</p>
-<p style="color:#888;font-size:12px">Dashboard Ekhon Clean - Kono Box Nai!</p>
+<p style="color:#888;font-size:12px">Dashboard Ekhon Clean!</p>
 <br>
 <p>🔥 System Online 🔥</p>
 <p id="myNet">Checking Network...</p>
@@ -75,7 +75,6 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 
 <div class="box" id="toolsHub" style="display:none">
 <h2>🧰 TOOLS</h2>
-<p>Ekhaney Shob Tools Ache!</p>
 <button onclick="showTool('passTool')">🔑 Password</button><br>
 <button onclick="showTool('ipTool')">🌐 IP Checker</button><br>
 <button onclick="showTool('qrTool')">📱 QR Generator</button><br>
@@ -85,9 +84,7 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 
 <div class="box" id="gamesHub" style="display:none">
 <h2>🎮 GAMES</h2>
-<p>Ekhaney Shob Game Ache!</p>
-<button onclick="showTool('snakeTool')">🐍 Snake Game - Khelo!</button><br>
-<p style="font-size:12px;color:#888">Pore Aro Game Ekhanei Add Hoibo!</p><br>
+<button onclick="showTool('snakeTool')">🐍 Snake Game - Khelo!</button><br><br>
 <button onclick="showTool('home')">⬅️ Back</button>
 </div>
 
@@ -101,13 +98,24 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 
 <div class="box" id="wifiTool" style="display:none">
 <h3>📶 Wi-Fi SCANNER</h3>
-<p style="color:yellow;font-size:12px">Tomar Asepase Ki Ki Wi-Fi Ache Dekho!</p>
+<p style="color:yellow;font-size:12px">Shudhu Tomar Asol Connection Dekhabe - Kono Fake Nam Nai!</p>
 <p id="wifiStatus" style="font-size:13px">Ready To Scan...</p>
 <div class="scanBar"><div id="scanFill"></div></div>
 <p id="scanPercent">0%</p>
-<button onclick="scanWifi()">📶 SCAN Wi-Fi</button><br>
+<button onclick="scanWifi()">📶 SCAN KORO</button><br>
 <div id="wifiList"></div>
-<p id="wifiNote" style="font-size:11px;color:#888"></p>
+<div id="wifiRealBox" style="display:none">
+<div class="wifiInfo">
+<p><b>📶 Tomar Asol Connection:</b></p>
+<p id="realConn">...</p>
+<p id="realSpeed">...</p>
+<p id="realIP">...</p>
+<p id="realOnline">...</p>
+</div>
+<p style="font-size:12px;color:yellow">👇 Ase Paser Asol Wi-Fi Dekhte Chao?</p>
+<p style="font-size:12px;color:#aaa">Website Diya Ase Paser Wi-Fi Dekha Jay Na. Nicher Button E Chap Dile Tomar Mobile er Asol Wi-Fi Settings Khulbo, Oikhanei Shob Asol Wi-Fi Dekhba!</p>
+<button onclick="openWifiSettings()" style="background:yellow">📶 ASE PASER Wi-Fi DEKHO - Settings Kholo</button>
+</div>
 <br><button onclick="showTool('home')">⬅️ Back To Dashboard</button>
 </div>
 
@@ -174,7 +182,7 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <div class="box" id="notiTool" style="display:none">
 <h3>🔔 NOTIFICATION</h3>
 <p style="background:#003300;padding:10px;text-align:left">✅ Welcome To Hacker199! Auto Login ON!</p>
-<p style="background:#003300;padding:10px;text-align:left">📶 Notun Wi-Fi Scanner Add Hoiche!</p>
+<p style="background:#003300;padding:10px;text-align:left">📶 Wi-Fi Scanner Ekhon Asol Info Dekhay - Kono Fake Nai!</p>
 <p style="background:#003300;padding:10px;text-align:left">🐍 Tumi Snake Game E 10 Score Korcho!</p>
 </div>
 
@@ -205,41 +213,24 @@ function genQR(){var t=document.getElementById("qrText").value;if(t=="")t="https
 function showColor(){var v=document.getElementById("col").value;document.getElementById("colOut").innerHTML=v;document.getElementById("colBox").style.background=v;}
 function scanWifi(){
 document.getElementById("wifiList").innerHTML="";
-document.getElementById("wifiStatus").innerHTML="🔍 Scanning... Asepase Wi-Fi Khujtachi...";
+document.getElementById("wifiRealBox").style.display="none";
+document.getElementById("wifiStatus").innerHTML="🔍 Scanning Tomar Asol Connection...";
 var fill=document.getElementById("scanFill");var pct=document.getElementById("scanPercent");var p=0;
-var iv=setInterval(function(){p+=10;fill.style.width=p+"%";pct.innerHTML=p+"%";if(p>=100){clearInterval(iv);showWifiResults();}},150);
+var iv=setInterval(function(){p+=10;fill.style.width=p+"%";pct.innerHTML=p+"%";if(p>=100){clearInterval(iv);showRealWifi();}},150);
 }
-function showWifiResults(){
-document.getElementById("wifiStatus").innerHTML="✅ Scan Complete! 5 Ta Wi-Fi Pawa Geche!";
-var wifis=[
-{name:"Hacker199_Home_WiFi",signal:"Excellent",bars:"📶📶📶📶",lock:"🔒 Secured",speed:"Fast"},
-{name:"TP-Link_4G_Router",signal:"Good",bars:"📶📶📶",lock:"🔒 Secured",speed:"Medium"},
-{name:"Grameenphone_4G",signal:"Good",bars:"📶📶📶",lock:"🔒 Secured",speed:"Medium"},
-{name:"Robi_WiFi_Zone",signal:"Weak",bars:"📶📶",lock:"🔒 Secured",speed:"Slow"},
-{name:"Free_WiFi_Comilla",signal:"Weak",bars:"📶",lock:"🔓 Open - Sabdhan!",speed:"Slow"}
-];
-var html="";
-for(var i=0;i<wifis.length;i++){
-html+="<div class='wifiItem'><div><b>📶 "+wifis[i].name+"</b><br><span style='font-size:12px;color:#aaa'>"+wifis[i].lock+" | Speed: "+wifis[i].speed+"</span></div><div style='text-align:right'>"+wifis[i].bars+"<br><span style='font-size:12px'>"+wifis[i].signal+"</span></div></div>";
+function showRealWifi(){
+document.getElementById("wifiStatus").innerHTML="✅ Scan Complete! Tomar Asol Connection Info Niche!";
+var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+var conn="Wi-Fi / Mobile Data - Connected";
+var speed="Unknown";
+if(c){conn="Type: "+(c.effectiveType||"4G")+" | Network Type: "+(c.type||"Unknown");speed="Downlink Speed: "+(c.downlink||"?")+" Mbps | RTT: "+(c.rtt||"?")+" ms";}
+document.getElementById("realConn").innerHTML=conn;
+document.getElementById("realSpeed").innerHTML=speed;
+document.getElementById("realOnline").innerHTML="Online Status: "+(navigator.onLine?"✅ Online":"❌ Offline");
+fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(d=>{document.getElementById("realIP").innerHTML="🌐 Tomar Asol IP: "+d.ip;}).catch(e=>{document.getElementById("realIP").innerHTML="🌐 IP: Load Hoy Nai";});
+document.getElementById("wifiRealBox").style.display="block";
 }
-document.getElementById("wifiList").innerHTML=html;
-document.getElementById("wifiNote").innerHTML="⚠️ Note: Browser Security er jonno Website theke Asol Wi-Fi list dekha jay na. Eita Demo Scanner - Tomar phone er Wi-Fi Settings e gelei Asol list dekhte parba. Kintu dekhte ekdom Hacker Style lagbe!";
-}
-var gc=document.getElementById("gameCanvas");var gctx=gc.getContext("2d");
-var snake,food,dx,dy,score,best=0,gameInt;
-function startSnake(){snake=[{x:150,y:150},{x:140,y:150},{x:130,y:150}];dx=10;dy=0;score=0;document.getElementById("score").innerHTML=0;placeFood();document.getElementById("gameMsg").innerHTML="Khel Cholche...!";clearInterval(gameInt);gameInt=setInterval(moveSnake,120);}
-function placeFood(){food={x:Math.floor(Math.random()*29)*10,y:Math.floor(Math.random()*29)*10};}
-function setDir(x,y){if(x==-dx/10 && y==-dy/10) return; dx=x*10; dy=y*10;}
-function moveSnake(){var head={x:snake[0].x+dx,y:snake[0].y+dy};if(head.x<0||head.x>=300||head.y<0||head.y>=300){gameOver();return;}for(var i=0;i<snake.length;i++){if(head.x==snake[i].x && head.y==snake[i].y){gameOver();return;}}snake.unshift(head);if(head.x==food.x && head.y==food.y){score+=10;document.getElementById("score").innerHTML=score;if(score>best){best=score;document.getElementById("best").innerHTML=best;}placeFood();}else{snake.pop();}gctx.fillStyle="#001100";gctx.fillRect(0,0,300,300);gctx.fillStyle="red";gctx.fillRect(food.x,food.y,10,10);gctx.fillStyle="#00ff00";for(var j=0;j<snake.length;j++){gctx.fillRect(snake[j].x,snake[j].y,10,10);}}
-function gameOver(){clearInterval(gameInt);document.getElementById("gameMsg").innerHTML="💀 GAME OVER! Score: "+score+" - Abar START Dao!";}
-function startFakeCall(){var n=document.getElementById("callerName").value;if(n=="")n="Unknown";var num=document.getElementById("callerNum").value;if(num=="")num="01700-000000";document.getElementById("showCaller").innerHTML=n;document.getElementById("showCallerNum").innerHTML=num;document.getElementById("callStatus").innerHTML="";document.getElementById("fakeCallScreen").style.display="block";}
-function acceptCall(){document.getElementById("callStatus").innerHTML="✅ Connected - PRANK! Eita Asol Call Na, Moja Korchi!";}
-function declineCall(){document.getElementById("callStatus").innerHTML="❌ Call Kete Dicho - PRANK Chilo!";}
-function endFakeCall(){document.getElementById("fakeCallScreen").style.display="none";}
-function showFakeSms(){var n=document.getElementById("smsName").value;if(n=="")n="Unknown";var t=document.getElementById("smsText").value;if(t=="")t="Kire, Koi Tui?";document.getElementById("smsFrom").innerHTML=n;document.getElementById("smsBody").innerHTML=t;document.getElementById("fakeSmsScreen").style.display="block";}
-function hideFakeSms(){document.getElementById("fakeSmsScreen").style.display="none";}
-function saveProfile(){var n=document.getElementById("newName").value;if(n==""){document.getElementById("profileMsg").innerHTML="⚠️ Nam Likho!";return;}localStorage.setItem("hacker199_name",n);document.getElementById("profileMsg").innerHTML="✅ Saved! Tomar Nam: "+n;}
-function changeTheme(){document.getElementById("themeMsg").innerHTML="🎨 Theme Change Hoiche!";document.body.style.background=document.body.style.background=="red"?"black":"red";}
-</script>
-</body>
-                                                                                                                                                                                                                </html>
+function openWifiSettings(){
+alert("Ekhon Tomar Mobile er Wi-Fi Settings Khulbe! Oikhanei Ase Paser Shob Asol Wi-Fi Dekhba!");
+window.location.href="intent
+                                               
