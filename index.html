@@ -5,11 +5,10 @@
 body{background:black;color:#00ff00;font-family:monospace;margin:0;text-align:center}
 canvas#bg{position:fixed;top:0;left:0;z-index:-1}
 .box{border:2px solid #00ff00;margin:20px auto;padding:20px;width:88%;background:rgba(0,0,0,0.95);border-radius:10px;box-shadow:0 0 20px #00ff00}
-.bigBox{border:2px solid #00ff00;padding:20px;margin:10px;background:#001100;border-radius:10px;cursor:pointer}
 input{padding:12px;margin:8px;width:80%;background:black;color:#00ff00;border:1px solid #00ff00;text-align:center}
 button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:none;cursor:pointer;margin:5px;border-radius:5px}
 #dash{display:none;padding-top:60px}
-#menuL{display:none;position:fixed;top:55px;left:10px;width:220px;background:#001100;border:2px solid #00ff00;padding:15px;text-align:left;z-index:100;border-radius:10px}
+#menuL{display:none;position:fixed;top:55px;left:10px;width:230px;background:#001100;border:2px solid #00ff00;padding:15px;text-align:left;z-index:100;border-radius:10px}
 #menuR{display:none;position:fixed;top:55px;right:10px;width:220px;background:#001100;border:2px solid #00ff00;padding:15px;text-align:left;z-index:100;border-radius:10px}
 #menuL p,#menuR p{padding:10px;border-bottom:1px solid #003300;cursor:pointer;margin:0}
 .menuBtnL{position:fixed;top:10px;left:10px;font-size:28px;background:#00ff00;color:black;padding:5px 12px;cursor:pointer;z-index:101;border-radius:5px}
@@ -19,6 +18,9 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 #fakeCallScreen{display:none;background:#111;color:white;padding:30px;border-radius:20px;margin:10px auto;max-width:320px}
 #fakeSmsScreen{display:none;background:white;color:black;padding:15px;border-radius:10px;margin:10px auto;max-width:320px;text-align:left}
 .profilePic{font-size:70px;background:#003300;width:110px;height:110px;border-radius:50%;margin:10px auto;line-height:110px;border:2px solid #00ff00}
+.wifiItem{background:#002200;border:1px solid #00ff00;padding:12px;margin:8px;border-radius:8px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.scanBar{width:90%;height:15px;background:#003300;margin:10px auto;border-radius:10px;overflow:hidden}
+#scanFill{height:100%;width:0%;background:#00ff00;transition:width 0.3s}
 </style>
 </head>
 <body>
@@ -41,9 +43,10 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <div id="menuL">
 <h3>☰ MENU</h3>
 <p onclick="showTool('home')">🏠 Dashboard</p>
-<p onclick="showTool('toolsHub')">🧰 TOOLS - Shob Tools Ekhaney</p>
-<p onclick="showTool('gamesHub')">🎮 GAMES - Shob Game Ekhaney</p>
-<p onclick="showTool('prankHub')">🎭 PRANK ZONE - Shob Moja Ekhaney</p>
+<p onclick="showTool('toolsHub')">🧰 TOOLS</p>
+<p onclick="showTool('gamesHub')">🎮 GAMES</p>
+<p onclick="showTool('prankHub')">🎭 PRANK ZONE</p>
+<p onclick="showTool('wifiTool')">📶 Wi-Fi SCANNER - Notun!</p>
 <p onclick="logout()">🚪 Logout</p>
 </div>
 
@@ -60,11 +63,14 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <h2>👋 Welcome To Dashboard!</h2>
 <p id="welcome"></p>
 <p>Status: ✅ ACCESS GRANTED</p>
-<p style="color:yellow">Bam ☰ Te 3 Ta Box - Tools / Games / Prank</p>
-<p>Dan 👤 Te Profile</p>
-<div class="bigBox" onclick="showTool('toolsHub')"><h3>🧰 TOOLS</h3><p>Password | IP | QR | Color - 4 Ta Tools</p><p>👉 Chap Daw</p></div>
-<div class="bigBox" onclick="showTool('gamesHub')"><h3>🎮 GAMES</h3><p>Snake Game - Shob Game Ekhaney</p><p>👉 Chap Daw</p></div>
-<div class="bigBox" onclick="showTool('prankHub')"><h3>🎭 PRANK ZONE</h3><p>Fake Call | Fake SMS - Shob Moja Ekhaney</p><p>👉 Chap Daw</p></div>
+<br>
+<div style="font-size:60px">💀</div>
+<p style="color:#888;font-size:13px">MISTER Hacker199 Lab</p>
+<p style="color:yellow;font-size:13px">Bam ☰ Te Chap Daw - Shob Kichu Oikhane!</p>
+<p style="color:#888;font-size:12px">Dashboard Ekhon Clean - Kono Box Nai!</p>
+<br>
+<p>🔥 System Online 🔥</p>
+<p id="myNet">Checking Network...</p>
 </div>
 
 <div class="box" id="toolsHub" style="display:none">
@@ -91,6 +97,18 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <button onclick="showTool('callTool')">📞 Fake Call</button><br>
 <button onclick="showTool('smsTool')">💬 Fake SMS</button><br><br>
 <button onclick="showTool('home')">⬅️ Back</button>
+</div>
+
+<div class="box" id="wifiTool" style="display:none">
+<h3>📶 Wi-Fi SCANNER</h3>
+<p style="color:yellow;font-size:12px">Tomar Asepase Ki Ki Wi-Fi Ache Dekho!</p>
+<p id="wifiStatus" style="font-size:13px">Ready To Scan...</p>
+<div class="scanBar"><div id="scanFill"></div></div>
+<p id="scanPercent">0%</p>
+<button onclick="scanWifi()">📶 SCAN Wi-Fi</button><br>
+<div id="wifiList"></div>
+<p id="wifiNote" style="font-size:11px;color:#888"></p>
+<br><button onclick="showTool('home')">⬅️ Back To Dashboard</button>
 </div>
 
 <div class="box" id="passTool" style="display:none"><h3>🔑 Password Generator</h3><p id="passOut">Click Generate</p><button onclick="genPass()">GENERATE</button><br><button onclick="showTool('toolsHub')">⬅️ Back To Tools</button></div>
@@ -156,8 +174,8 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <div class="box" id="notiTool" style="display:none">
 <h3>🔔 NOTIFICATION</h3>
 <p style="background:#003300;padding:10px;text-align:left">✅ Welcome To Hacker199! Auto Login ON!</p>
+<p style="background:#003300;padding:10px;text-align:left">📶 Notun Wi-Fi Scanner Add Hoiche!</p>
 <p style="background:#003300;padding:10px;text-align:left">🐍 Tumi Snake Game E 10 Score Korcho!</p>
-<p style="background:#003300;padding:10px;text-align:left">🎮 Shob Game Ekhon Ek Jaigai - GAMES Box E!</p>
 </div>
 
 <div class="box" id="settingTool" style="display:none">
@@ -171,19 +189,42 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 
 </div>
 <script>
-window.onload=function(){var savedEmail=localStorage.getItem("hacker199_user");if(savedEmail){document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+savedEmail+"<br>Welcome Back Hacker!";document.getElementById("profileEmail").innerHTML="Email: "+savedEmail;}};
+window.onload=function(){var savedEmail=localStorage.getItem("hacker199_user");if(savedEmail){document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+savedEmail+"<br>Welcome Back Hacker!";document.getElementById("profileEmail").innerHTML="Email: "+savedEmail;} checkNet();};
+function checkNet(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;var t="Online";if(c){t="Connection: "+(c.effectiveType||"4G")+" | Downlink: "+(c.downlink||"?")+" Mbps";}document.getElementById("myNet").innerHTML="📶 "+t;}
 var c=document.getElementById("bg");var ctx=c.getContext("2d");c.height=window.innerHeight;c.width=window.innerWidth;
 var chars="01HACKER199";var drops=[];for(var i=0;i<100;i++)drops[i]=1;
 function draw(){ctx.fillStyle="rgba(0,0,0,0.05)";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#0F0";ctx.font="16px monospace";for(var i=0;i<drops.length;i++){var t=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(t,i*16,drops[i]*16);if(drops[i]*16>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}}setInterval(draw,33);
-function doLogin(){var e=document.getElementById("email").value;if(e==""){document.getElementById("msg").innerHTML="⚠️ Email Likho!";return;}localStorage.setItem("hacker199_user",e);document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+e+"<br>Welcome Hacker!";document.getElementById("profileEmail").innerHTML="Email: "+e;}
+function doLogin(){var e=document.getElementById("email").value;if(e==""){document.getElementById("msg").innerHTML="⚠️ Email Likho!";return;}localStorage.setItem("hacker199_user",e);document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+e+"<br>Welcome Hacker!";document.getElementById("profileEmail").innerHTML="Email: "+e;checkNet();}
 function toggleMenuL(){var m=document.getElementById("menuL");m.style.display=m.style.display=="block"?"none":"block";document.getElementById("menuR").style.display="none";}
 function toggleMenuR(){var m=document.getElementById("menuR");m.style.display=m.style.display=="block"?"none":"block";document.getElementById("menuL").style.display="none";}
-function showTool(id){var ids=["home","toolsHub","gamesHub","prankHub","passTool","ipTool","qrTool","colorTool","snakeTool","callTool","smsTool","profileTool","levelTool","notiTool","settingTool"];for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).style.display="none";document.getElementById(id).style.display="block";document.getElementById("menuL").style.display="none";document.getElementById("menuR").style.display="none";window.scrollTo(0,0);}
+function showTool(id){var ids=["home","toolsHub","gamesHub","prankHub","wifiTool","passTool","ipTool","qrTool","colorTool","snakeTool","callTool","smsTool","profileTool","levelTool","notiTool","settingTool"];for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).style.display="none";document.getElementById(id).style.display="block";document.getElementById("menuL").style.display="none";document.getElementById("menuR").style.display="none";window.scrollTo(0,0);}
 function logout(){localStorage.removeItem("hacker199_user");document.getElementById("dash").style.display="none";document.getElementById("loginPage").style.display="block";}
 function genPass(){var s="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$";var p="";for(var i=0;i<12;i++)p+=s[Math.floor(Math.random()*s.length)];document.getElementById("passOut").innerHTML="🔑 "+p;}
 function checkIP(){fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(d=>{document.getElementById("ip").innerHTML="🌐 Your IP: "+d.ip});}
 function genQR(){var t=document.getElementById("qrText").value;if(t=="")t="https://hacker199gamil199.github.io/Hacker199/";document.getElementById("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(t);}
 function showColor(){var v=document.getElementById("col").value;document.getElementById("colOut").innerHTML=v;document.getElementById("colBox").style.background=v;}
+function scanWifi(){
+document.getElementById("wifiList").innerHTML="";
+document.getElementById("wifiStatus").innerHTML="🔍 Scanning... Asepase Wi-Fi Khujtachi...";
+var fill=document.getElementById("scanFill");var pct=document.getElementById("scanPercent");var p=0;
+var iv=setInterval(function(){p+=10;fill.style.width=p+"%";pct.innerHTML=p+"%";if(p>=100){clearInterval(iv);showWifiResults();}},150);
+}
+function showWifiResults(){
+document.getElementById("wifiStatus").innerHTML="✅ Scan Complete! 5 Ta Wi-Fi Pawa Geche!";
+var wifis=[
+{name:"Hacker199_Home_WiFi",signal:"Excellent",bars:"📶📶📶📶",lock:"🔒 Secured",speed:"Fast"},
+{name:"TP-Link_4G_Router",signal:"Good",bars:"📶📶📶",lock:"🔒 Secured",speed:"Medium"},
+{name:"Grameenphone_4G",signal:"Good",bars:"📶📶📶",lock:"🔒 Secured",speed:"Medium"},
+{name:"Robi_WiFi_Zone",signal:"Weak",bars:"📶📶",lock:"🔒 Secured",speed:"Slow"},
+{name:"Free_WiFi_Comilla",signal:"Weak",bars:"📶",lock:"🔓 Open - Sabdhan!",speed:"Slow"}
+];
+var html="";
+for(var i=0;i<wifis.length;i++){
+html+="<div class='wifiItem'><div><b>📶 "+wifis[i].name+"</b><br><span style='font-size:12px;color:#aaa'>"+wifis[i].lock+" | Speed: "+wifis[i].speed+"</span></div><div style='text-align:right'>"+wifis[i].bars+"<br><span style='font-size:12px'>"+wifis[i].signal+"</span></div></div>";
+}
+document.getElementById("wifiList").innerHTML=html;
+document.getElementById("wifiNote").innerHTML="⚠️ Note: Browser Security er jonno Website theke Asol Wi-Fi list dekha jay na. Eita Demo Scanner - Tomar phone er Wi-Fi Settings e gelei Asol list dekhte parba. Kintu dekhte ekdom Hacker Style lagbe!";
+}
 var gc=document.getElementById("gameCanvas");var gctx=gc.getContext("2d");
 var snake,food,dx,dy,score,best=0,gameInt;
 function startSnake(){snake=[{x:150,y:150},{x:140,y:150},{x:130,y:150}];dx=10;dy=0;score=0;document.getElementById("score").innerHTML=0;placeFood();document.getElementById("gameMsg").innerHTML="Khel Cholche...!";clearInterval(gameInt);gameInt=setInterval(moveSnake,120);}
@@ -201,4 +242,4 @@ function saveProfile(){var n=document.getElementById("newName").value;if(n==""){
 function changeTheme(){document.getElementById("themeMsg").innerHTML="🎨 Theme Change Hoiche!";document.body.style.background=document.body.style.background=="red"?"black":"red";}
 </script>
 </body>
-  </html>
+                                                                                                                                                                                                                </html>
