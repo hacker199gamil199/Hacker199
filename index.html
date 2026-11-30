@@ -1,4 +1,3 @@
-
 <html>
 <head><title>WWW.HACKER199.COM</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,14 +7,17 @@ canvas#bg{position:fixed;top:0;left:0;z-index:-1}
 .box{border:2px solid #00ff00;margin:20px auto;padding:20px;width:88%;background:rgba(0,0,0,0.95);border-radius:10px;box-shadow:0 0 20px #00ff00}
 input{padding:12px;margin:8px;width:80%;background:black;color:#00ff00;border:1px solid #00ff00;text-align:center}
 button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:none;cursor:pointer;margin:5px;border-radius:5px}
-#dash{display:none;padding-top:55px}
-#menu{display:none;position:fixed;top:50px;left:10px;width:220px;background:#001100;border:2px solid #00ff00;padding:15px;text-align:left;z-index:100;border-radius:10px}
-#menu p{padding:10px;border-bottom:1px solid #003300;cursor:pointer;margin:0}
-.menuBtn{position:fixed;top:10px;left:10px;font-size:28px;background:#00ff00;color:black;padding:5px 12px;cursor:pointer;z-index:101;border-radius:5px}
+#dash{display:none;padding-top:60px}
+#menuL{display:none;position:fixed;top:55px;left:10px;width:220px;background:#001100;border:2px solid #00ff00;padding:15px;text-align:left;z-index:100;border-radius:10px}
+#menuR{display:none;position:fixed;top:55px;right:10px;width:220px;background:#001100;border:2px solid #00ff00;padding:15px;text-align:left;z-index:100;border-radius:10px}
+#menuL p,#menuR p{padding:10px;border-bottom:1px solid #003300;cursor:pointer;margin:0}
+.menuBtnL{position:fixed;top:10px;left:10px;font-size:28px;background:#00ff00;color:black;padding:5px 12px;cursor:pointer;z-index:101;border-radius:5px}
+.menuBtnR{position:fixed;top:10px;right:10px;font-size:28px;background:#00ff00;color:black;padding:5px 12px;cursor:pointer;z-index:101;border-radius:5px}
 #gameCanvas{background:#001100;border:2px solid #00ff00}
 .ctrlBtn{padding:15px 20px;font-size:20px;margin:3px}
 #fakeCallScreen{display:none;background:#111;color:white;padding:30px;border-radius:20px;margin:10px auto;max-width:320px}
 #fakeSmsScreen{display:none;background:white;color:black;padding:15px;border-radius:10px;margin:10px auto;max-width:320px;text-align:left}
+.profilePic{font-size:70px;background:#003300;width:110px;height:110px;border-radius:50%;margin:10px auto;line-height:110px;border:2px solid #00ff00}
 </style>
 </head>
 <body>
@@ -33,9 +35,11 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 </div>
 
 <div id="dash">
-<div class="menuBtn" onclick="toggleMenu()">☰</div>
-<div id="menu">
-<h3>☰ MENU</h3>
+<div class="menuBtnL" onclick="toggleMenuL()">☰</div>
+<div class="menuBtnR" onclick="toggleMenuR()">👤</div>
+
+<div id="menuL">
+<h3>☰ MENU - BAM PASH</h3>
 <p onclick="showTool('home')">🏠 Dashboard</p>
 <p onclick="showTool('passTool')">🔑 Password Generator</p>
 <p onclick="showTool('ipTool')">🌐 IP Checker</p>
@@ -47,14 +51,26 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <p onclick="logout()">🚪 Logout</p>
 </div>
 
+<div id="menuR">
+<h3>👤 PROFILE - DAN PASH</h3>
+<p onclick="showTool('profileTool')">👤 My Profile</p>
+<p onclick="showTool('levelTool')">🏆 My Level</p>
+<p onclick="showTool('notiTool')">🔔 Notification</p>
+<p onclick="showTool('settingTool')">⚙️ Settings</p>
+<p onclick="logout()">🚪 Logout</p>
+</div>
+
 <div class="box" id="home">
 <h2>👋 Welcome To Dashboard!</h2>
 <p id="welcome"></p>
 <p>Status: ✅ ACCESS GRANTED</p>
 <p>Level: Beginner Hacker</p>
 <p>Tools: 8 Active</p>
-<p>Login: ✅ Auto Login ON - Abar Login Lagbe Na!</p>
-<p>Bam Pashe ☰ Te Chap Daw!</p>
+<p>Login: ✅ Auto Login ON</p>
+<hr style="border:1px solid #003300">
+<p>👈 Bam Pashe ☰ - Tools & Game</p>
+<p>👉 Dan Pashe 👤 - Profile</p>
+<p style="font-size:12px;color:#888">Majhkhane Kono Game Nai - Porishkar Dashboard!</p>
 </div>
 
 <div class="box" id="passTool" style="display:none">
@@ -99,7 +115,7 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <div class="box" id="callTool" style="display:none">
 <h3>📞 FAKE CALL PRANK</h3>
 <p style="color:yellow;font-size:12px">PRANK ONLY - Eita Asol Call Na!</p>
-<input id="callerName" placeholder="Kar Nam Diye Call Asbe? ex: Salman"><br>
+<input id="callerName" placeholder="Kar Nam Diye Call Asbe?"><br>
 <input id="callerNum" placeholder="Number - ex: 01700-000000"><br>
 <button onclick="startFakeCall()">📞 CALL ANAO</button>
 <div id="fakeCallScreen">
@@ -118,7 +134,7 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <div class="box" id="smsTool" style="display:none">
 <h3>💬 FAKE SMS PRANK</h3>
 <p style="color:yellow;font-size:12px">PRANK ONLY - Eita Asol SMS Na!</p>
-<input id="smsName" placeholder="Kar Nam? ex: Abbu"><br>
+<input id="smsName" placeholder="Kar Nam?"><br>
 <input id="smsText" placeholder="Ki Message Asbe?"><br>
 <button onclick="showFakeSms()">💬 SMS ANAO</button>
 <div id="fakeSmsScreen">
@@ -129,15 +145,57 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 </div>
 </div>
 
+<div class="box" id="profileTool" style="display:none">
+<h3>👤 MY PROFILE</h3>
+<div class="profilePic">😎</div>
+<p id="profileEmail">No User</p>
+<p>Name: MISTER Hacker199</p>
+<p>Bio: Ami Hacker199 - Website Banai, Game Kheli, Moja Kori!</p>
+<p>Joined: 2026</p>
+<p>Location: Bangladesh 🇧🇩</p>
+<input id="newName" placeholder="Tomar Nam Likho"><br>
+<button onclick="saveProfile()">SAVE NAME</button>
+<p id="profileMsg"></p>
+</div>
+
+<div class="box" id="levelTool" style="display:none">
+<h3>🏆 MY LEVEL</h3>
+<div style="font-size:60px">🥉</div>
+<p>Level: Beginner Hacker</p>
+<p>XP: 150 / 500</p>
+<p style="background:#003300;padding:10px">██████████░░░░ 30%</p>
+<p>Next Level: Pro Hacker - Aro Game Khelo, Aro Tools Use Koro!</p>
+<p>Badge: 🔥 Website Builder</p>
+<p>Badge: 🐍 Snake Player</p>
+</div>
+
+<div class="box" id="notiTool" style="display:none">
+<h3>🔔 NOTIFICATION</h3>
+<p style="background:#003300;padding:10px;text-align:left">✅ Welcome To Hacker199! Auto Login ON Hoiche!</p>
+<p style="background:#003300;padding:10px;text-align:left">🐍 Tumi Snake Game E 10 Score Korcho!</p>
+<p style="background:#003300;padding:10px;text-align:left">📞 Fake Call Tool Notun Add Hoiche!</p>
+<p style="background:#003300;padding:10px;text-align:left">👤 Dan Pashe Notun Profile Menu Add Hoiche!</p>
+</div>
+
+<div class="box" id="settingTool" style="display:none">
+<h3>⚙️ SETTINGS</h3>
+<p>Theme: Hacker Green 🟢</p>
+<button onclick="changeTheme()">THEME CHANGE - LAL / NIL</button>
+<p id="themeMsg"></p>
+<p>Auto Login: ON ✅</p>
+<button onclick="logout()">🚪 LOGOUT KORO</button>
+<p style="font-size:12px;color:yellow">Logout Korle Abar Login Korte Hoibo!</p>
+</div>
+
 </div>
 <script>
-// AUTO LOGIN CHECK - Page Khullei Dekhbe Login Ache Kina
 window.onload=function(){
 var savedEmail=localStorage.getItem("hacker199_user");
 if(savedEmail){
 document.getElementById("loginPage").style.display="none";
 document.getElementById("dash").style.display="block";
 document.getElementById("welcome").innerHTML="Logged in as: "+savedEmail+"<br>Welcome Back Hacker! Auto Login!";
+document.getElementById("profileEmail").innerHTML="Email: "+savedEmail;
 }
 };
 var c=document.getElementById("bg");var ctx=c.getContext("2d");c.height=window.innerHeight;c.width=window.innerWidth;
@@ -145,9 +203,10 @@ var chars="01HACKER199";var drops=[];for(var i=0;i<100;i++)drops[i]=1;
 function draw(){ctx.fillStyle="rgba(0,0,0,0.05)";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#0F0";ctx.font="16px monospace";for(var i=0;i<drops.length;i++){var t=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(t,i*16,drops[i]*16);if(drops[i]*16>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}}setInterval(draw,33);
 function doLogin(){var e=document.getElementById("email").value;if(e==""){document.getElementById("msg").innerHTML="⚠️ Email Likho!";return;}
 localStorage.setItem("hacker199_user",e);
-document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+e+"<br>Welcome Hacker!";}
-function toggleMenu(){var m=document.getElementById("menu");m.style.display=m.style.display=="block"?"none":"block";}
-function showTool(id){var ids=["home","passTool","ipTool","qrTool","colorTool","snakeTool","callTool","smsTool"];for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).style.display="none";document.getElementById(id).style.display="block";document.getElementById("menu").style.display="none";window.scrollTo(0,0);}
+document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+e+"<br>Welcome Hacker!";document.getElementById("profileEmail").innerHTML="Email: "+e;}
+function toggleMenuL(){var m=document.getElementById("menuL");m.style.display=m.style.display=="block"?"none":"block";document.getElementById("menuR").style.display="none";}
+function toggleMenuR(){var m=document.getElementById("menuR");m.style.display=m.style.display=="block"?"none":"block";document.getElementById("menuL").style.display="none";}
+function showTool(id){var ids=["home","passTool","ipTool","qrTool","colorTool","snakeTool","callTool","smsTool","profileTool","levelTool","notiTool","settingTool"];for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).style.display="none";document.getElementById(id).style.display="block";document.getElementById("menuL").style.display="none";document.getElementById("menuR").style.display="none";window.scrollTo(0,0);}
 function logout(){localStorage.removeItem("hacker199_user");document.getElementById("dash").style.display="none";document.getElementById("loginPage").style.display="block";}
 function genPass(){var s="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$";var p="";for(var i=0;i<12;i++)p+=s[Math.floor(Math.random()*s.length)];document.getElementById("passOut").innerHTML="🔑 "+p;}
 function checkIP(){fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(d=>{document.getElementById("ip").innerHTML="🌐 Your IP: "+d.ip});}
@@ -166,6 +225,8 @@ function declineCall(){document.getElementById("callStatus").innerHTML="❌ Call
 function endFakeCall(){document.getElementById("fakeCallScreen").style.display="none";}
 function showFakeSms(){var n=document.getElementById("smsName").value;if(n=="")n="Unknown";var t=document.getElementById("smsText").value;if(t=="")t="Kire, Koi Tui?";document.getElementById("smsFrom").innerHTML=n;document.getElementById("smsBody").innerHTML=t;document.getElementById("fakeSmsScreen").style.display="block";}
 function hideFakeSms(){document.getElementById("fakeSmsScreen").style.display="none";}
+function saveProfile(){var n=document.getElementById("newName").value;if(n==""){document.getElementById("profileMsg").innerHTML="⚠️ Nam Likho!";return;}localStorage.setItem("hacker199_name",n);document.getElementById("profileMsg").innerHTML="✅ Saved! Tomar Nam: "+n;}
+function changeTheme(){document.getElementById("themeMsg").innerHTML="🎨 Theme Change Hoiche! Abar Chap Dile Ager Ta Asbo!";document.body.style.background=document.body.style.background=="red"?"black":"red";}
 </script>
 </body>
   </html>
