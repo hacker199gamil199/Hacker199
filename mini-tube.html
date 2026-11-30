@@ -1,22 +1,22 @@
 <html>
-<head><title>MINI TUBE</title>
+<head><title>MINI TUBE - FIXED</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 body{background:black;color:white;font-family:sans-serif;margin:0;padding-bottom:70px}
 .header{position:fixed;top:0;left:0;right:0;background:black;padding:12px;text-align:center;border-bottom:2px solid red;z-index:100}
 .header b{font-size:22px;color:red}
-.header span{color:white}
 .tabs{display:flex;justify-content:center;gap:10px;margin-top:60px}
 .tab{padding:8px 20px;background:#222;border-radius:20px;cursor:pointer}
 .tab.active{background:red;color:white}
 .feed{max-width:420px;margin:10px auto;padding:0 10px}
 .videoCard{background:#111;border-radius:15px;margin-bottom:20px;overflow:hidden;border:1px solid #333}
-.videoCard video{width:100%;height:480px;object-fit:cover;background:black}
-.videoCard iframe{width:100%;height:480px;border:none;background:black}
+.videoCard video{width:100%;height:420px;object-fit:cover;background:black}
+.ytBox{width:100%;height:240px;background:#222;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;padding:15px;box-sizing:border-box}
+.ytBox img{width:100%;height:180px;object-fit:cover;border-radius:10px}
 .info{padding:12px;text-align:left}
 .userRow{display:flex;align-items:center;gap:10px}
 .avatar{width:40px;height:40px;background:red;border-radius:50%;text-align:center;line-height:40px;font-size:20px}
-.actions{display:flex;gap:15px;padding:10px 12px;font-size:18px}
+.actions{display:flex;gap:10px;padding:10px 12px;font-size:16px;flex-wrap:wrap}
 .likeBtn{cursor:pointer;background:#222;padding:8px 14px;border-radius:20px;border:none;color:white}
 .likeBtn.liked{background:red}
 .commentBox{display:flex;gap:5px;padding:0 12px 12px}
@@ -24,10 +24,12 @@ body{background:black;color:white;font-family:sans-serif;margin:0;padding-bottom
 .commentBox button{background:red;color:white;border:none;padding:10px 15px;border-radius:20px}
 .uploadBtn{position:fixed;bottom:20px;right:20px;background:red;color:white;width:60px;height:60px;border-radius:50%;font-size:30px;border:none;z-index:101;box-shadow:0 0 15px red}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;z-index:100;border-top:1px solid #333}
+.playBig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:60px;pointer-events:none}
+.videoWrap{position:relative}
 </style>
 </head>
 <body>
-<div class="header"><b>▶️ MINI <span>TUBE</span></b><br><span style="font-size:12px;color:#aaa">TikTok + YouTube = Mini Tube</span></div>
+<div class="header"><b>▶️ MINI <span style="color:white">TUBE</span></b><br><span style="font-size:12px;color:#aaa">TikTok + YouTube = Mini Tube - FIXED</span></div>
 
 <div class="tabs">
 <div class="tab active" id="tabAll" onclick="showTab('all')">🔥 For You</div>
@@ -37,12 +39,14 @@ body{background:black;color:white;font-family:sans-serif;margin:0;padding-bottom
 
 <div class="feed" id="feed">
 
-<!-- DEMO VIDEO 1 -->
+<!-- DEMO 1 - 100% WORKING -->
 <div class="videoCard" data-type="demo">
-<video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" controls loop poster="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217"></video>
+<div class="videoWrap">
+<video src="https://www.w3schools.com/html/mov_bbb.mp4" controls preload="metadata" playsinline poster="https://www.w3schools.com/html/img_girl.jpg"></video>
+</div>
 <div class="info">
-<div class="userRow"><div class="avatar">🐰</div><div><b>@hacker199</b><br><span style="font-size:12px;color:#aaa">Big Buck Bunny - Demo Video</span></div></div>
-<p>🔥 Mini Tube er Prothom Video! Kemon Laglo?</p>
+<div class="userRow"><div class="avatar">🐰</div><div><b>@hacker199</b><br><span style="font-size:12px;color:#aaa">Big Buck Bunny - Demo - Ebar Cholbe!</span></div></div>
+<p>🔥 Mini Tube er Prothom Video! Play Chap Daw!</p>
 </div>
 <div class="actions">
 <button class="likeBtn" onclick="likeThis(this)">❤️ <span>125</span></button>
@@ -53,12 +57,12 @@ body{background:black;color:white;font-family:sans-serif;margin:0;padding-bottom
 <p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Nice video vai! 🔥</p>
 </div>
 
-<!-- DEMO VIDEO 2 -->
+<!-- DEMO 2 - FLOWER VIDEO - 100% WORKING -->
 <div class="videoCard" data-type="demo">
-<video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" controls loop></video>
+<video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls preload="metadata" playsinline></video>
 <div class="info">
-<div class="userRow"><div class="avatar">🔥</div><div><b>@mini_tube_official</b><br><span style="font-size:12px;color:#aaa">For Bigger Blazes - Demo</span></div></div>
-<p>😎 Demo Video 2 - Scroll Koro, Aro Ache!</p>
+<div class="userRow"><div class="avatar">🌸</div><div><b>@mini_tube_official</b><br><span style="font-size:12px;color:#aaa">Flower Video - Demo</span></div></div>
+<p>🌸 Demo Video 2 - Eita 100% Cholbe!</p>
 </div>
 <div class="actions">
 <button class="likeBtn" onclick="likeThis(this)">❤️ <span>89</span></button>
@@ -69,11 +73,11 @@ body{background:black;color:white;font-family:sans-serif;margin:0;padding-bottom
 <p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Osthir hoiche!</p>
 </div>
 
-<!-- DEMO VIDEO 3 -->
+<!-- DEMO 3 - W3Schools Bear -->
 <div class="videoCard" data-type="demo">
-<video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" controls loop></video>
+<video src="https://www.w3schools.com/html/movie.mp4" controls preload="metadata" playsinline></video>
 <div class="info">
-<div class="userRow"><div class="avatar">😎</div><div><b>@mister_hacker</b><br><span style="font-size:12px;color:#aaa">For Bigger Escapes - Demo</span></div></div>
+<div class="userRow"><div class="avatar">🐻</div><div><b>@mister_hacker</b><br><span style="font-size:12px;color:#aaa">Bear Video - Demo</span></div></div>
 <p>💀 Hacker199 er Mini Tube - Follow Dio!</p>
 </div>
 <div class="actions">
@@ -85,49 +89,61 @@ body{background:black;color:white;font-family:sans-serif;margin:0;padding-bottom
 <p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Best app!</p>
 </div>
 
-<!-- YOUTUBE VIDEO 1 -->
+<!-- YOUTUBE 1 - CLICK TO OPEN IN YOUTUBE APP -->
 <div class="videoCard" data-type="yt">
-<iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ" allowfullscreen></iframe>
+<div class="ytBox" onclick="openYT('https://youtu.be/aqz-KE-bpKQ')">
+<img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg">
+<div style="font-size:40px;margin-top:-110px">▶️</div>
+<p style="margin-top:60px;font-size:13px">▶️ YouTube e Dekhte Chap Daw - YouTube App e Khulbe!</p>
+</div>
 <div class="info">
-<div class="userRow"><div class="avatar">▶️</div><div><b>@youtube</b><br><span style="font-size:12px;color:#aaa">YouTube Video - Big Buck Bunny</span></div></div>
-<p>▶️ Eita Asol YouTube Video! YouTube theke Choltache!</p>
+<div class="userRow"><div class="avatar">▶️</div><div><b>@youtube</b><br><span style="font-size:12px;color:#aaa">Big Buck Bunny - YouTube</span></div></div>
+<p>▶️ Eita YouTube Video! Chap Dile YouTube App e Cholbe - Block Hoibo Na!</p>
 </div>
 <div class="actions">
 <button class="likeBtn" onclick="likeThis(this)">❤️ <span>1.2K</span></button>
 <button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="shareThis()">↗️ Share</button>
+<button class="likeBtn" onclick="openYT('https://youtu.be/aqz-KE-bpKQ')">▶️ YouTube e Dekho</button>
 </div>
 <div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
 <p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 YouTube video o chole!</p>
 </div>
 
-<!-- YOUTUBE VIDEO 2 -->
+<!-- YOUTUBE 2 -->
 <div class="videoCard" data-type="yt">
-<iframe src="https://www.youtube.com/embed/jfKfPfyJRdk" allowfullscreen></iframe>
+<div class="ytBox" onclick="openYT('https://youtu.be/jfKfPfyJRdk')">
+<img src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg">
+<div style="font-size:40px;margin-top:-110px">▶️</div>
+<p style="margin-top:60px;font-size:13px">▶️ YouTube e Dekhte Chap Daw!</p>
+</div>
 <div class="info">
-<div class="userRow"><div class="avatar">🎵</div><div><b>@music</b><br><span style="font-size:12px;color:#aaa">YouTube Video - Music</span></div></div>
+<div class="userRow"><div class="avatar">🎵</div><div><b>@music</b><br><span style="font-size:12px;color:#aaa">Music Video - YouTube</span></div></div>
 <p>🎵 YouTube er Gaan - Mini Tube e!</p>
 </div>
 <div class="actions">
 <button class="likeBtn" onclick="likeThis(this)">❤️ <span>999</span></button>
 <button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="shareThis()">↗️ Share</button>
+<button class="likeBtn" onclick="openYT('https://youtu.be/jfKfPfyJRdk')">▶️ YouTube e Dekho</button>
 </div>
 <div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
 <p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Gaan ta sei!</p>
 </div>
 
-<!-- YOUTUBE VIDEO 3 -->
+<!-- YOUTUBE 3 -->
 <div class="videoCard" data-type="yt">
-<iframe src="https://www.youtube.com/embed/LXb3EKWsInQ" allowfullscreen></iframe>
+<div class="ytBox" onclick="openYT('https://youtu.be/LXb3EKWsInQ')">
+<img src="https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg">
+<div style="font-size:40px;margin-top:-110px">▶️</div>
+<p style="margin-top:60px;font-size:13px">▶️ YouTube e Dekhte Chap Daw!</p>
+</div>
 <div class="info">
-<div class="userRow"><div class="avatar">🌍</div><div><b>@nature</b><br><span style="font-size:12px;color:#aaa">YouTube Video - Nature</span></div></div>
+<div class="userRow"><div class="avatar">🌍</div><div><b>@nature</b><br><span style="font-size:12px;color:#aaa">Nature - YouTube</span></div></div>
 <p>🌍 Nature Video - YouTube theke!</p>
 </div>
 <div class="actions">
 <button class="likeBtn" onclick="likeThis(this)">❤️ <span>500</span></button>
 <button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="shareThis()">↗️ Share</button>
+<button class="likeBtn" onclick="openYT('https://youtu.be/LXb3EKWsInQ')">▶️ YouTube e Dekho</button>
 </div>
 <div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
 <p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Sundor!</p>
@@ -161,7 +177,7 @@ else cards[i].style.display="none";
 window.scrollTo(0,0);
 }
 function likeThis(btn){
-if(btn.classList.contains("liked")){btn.classList.remove("liked");alert("Unlike korla!");}
+if(btn.classList.contains("liked")){btn.classList.remove("liked");}
 else{btn.classList.add("liked");alert("❤️ Like Hoiche! Thanks Vai!");}
 }
 function showComment(btn){alert("Niche Comment Likho Vai!");}
@@ -179,10 +195,11 @@ list.innerHTML+=" <br>💬 You: "+txt;
 input.value="";
 alert("✅ Comment Post Hoiche!");
 }
+function openYT(url){window.open(url,"_blank");}
 function uploadVideo(){
 var link=prompt("Tomar YouTube Video er Link Daw (Example: https://youtu.be/...) - Ami Add Koira Dimu!");
-if(link){alert("✅ Video Upload Hoiche! (Demo) - Link: "+link+"\\nPore Asol Upload System Add Kormu!");}
+if(link){alert("✅ Video Upload Hoiche! (Demo) - Link: "+link);}
 }
 </script>
 </body>
-  </html>
+                                                                                                                  </html>
