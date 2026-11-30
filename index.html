@@ -53,8 +53,8 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 <p>Status: ✅ ACCESS GRANTED</p>
 <p>Level: Beginner Hacker</p>
 <p>Tools: 8 Active</p>
+<p>Login: ✅ Auto Login ON - Abar Login Lagbe Na!</p>
 <p>Bam Pashe ☰ Te Chap Daw!</p>
-<p style="color:yellow;font-size:12px">Prank Tools Diye Shudhu Moja Korba, Kawke Voy Dekhaba Na!</p>
 </div>
 
 <div class="box" id="passTool" style="display:none">
@@ -131,13 +131,24 @@ button{padding:12px 25px;background:#00ff00;color:black;font-weight:bold;border:
 
 </div>
 <script>
+// AUTO LOGIN CHECK - Page Khullei Dekhbe Login Ache Kina
+window.onload=function(){
+var savedEmail=localStorage.getItem("hacker199_user");
+if(savedEmail){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dash").style.display="block";
+document.getElementById("welcome").innerHTML="Logged in as: "+savedEmail+"<br>Welcome Back Hacker! Auto Login!";
+}
+};
 var c=document.getElementById("bg");var ctx=c.getContext("2d");c.height=window.innerHeight;c.width=window.innerWidth;
 var chars="01HACKER199";var drops=[];for(var i=0;i<100;i++)drops[i]=1;
 function draw(){ctx.fillStyle="rgba(0,0,0,0.05)";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#0F0";ctx.font="16px monospace";for(var i=0;i<drops.length;i++){var t=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(t,i*16,drops[i]*16);if(drops[i]*16>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}}setInterval(draw,33);
-function doLogin(){var e=document.getElementById("email").value;if(e==""){document.getElementById("msg").innerHTML="⚠️ Email Likho!";return;}document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+e+"<br>Welcome Hacker!";}
+function doLogin(){var e=document.getElementById("email").value;if(e==""){document.getElementById("msg").innerHTML="⚠️ Email Likho!";return;}
+localStorage.setItem("hacker199_user",e);
+document.getElementById("loginPage").style.display="none";document.getElementById("dash").style.display="block";document.getElementById("welcome").innerHTML="Logged in as: "+e+"<br>Welcome Hacker!";}
 function toggleMenu(){var m=document.getElementById("menu");m.style.display=m.style.display=="block"?"none":"block";}
 function showTool(id){var ids=["home","passTool","ipTool","qrTool","colorTool","snakeTool","callTool","smsTool"];for(var i=0;i<ids.length;i++)document.getElementById(ids[i]).style.display="none";document.getElementById(id).style.display="block";document.getElementById("menu").style.display="none";window.scrollTo(0,0);}
-function logout(){document.getElementById("dash").style.display="none";document.getElementById("loginPage").style.display="block";}
+function logout(){localStorage.removeItem("hacker199_user");document.getElementById("dash").style.display="none";document.getElementById("loginPage").style.display="block";}
 function genPass(){var s="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$";var p="";for(var i=0;i<12;i++)p+=s[Math.floor(Math.random()*s.length)];document.getElementById("passOut").innerHTML="🔑 "+p;}
 function checkIP(){fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(d=>{document.getElementById("ip").innerHTML="🌐 Your IP: "+d.ip});}
 function genQR(){var t=document.getElementById("qrText").value;if(t=="")t="https://hacker199gamil199.github.io/Hacker199/";document.getElementById("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(t);}
