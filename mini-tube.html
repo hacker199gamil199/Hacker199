@@ -1,205 +1,123 @@
 <html>
-<head><title>MINI TUBE - FIXED</title>
+<head><title>MINI BROWSER</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{background:black;color:white;font-family:sans-serif;margin:0;padding-bottom:70px}
-.header{position:fixed;top:0;left:0;right:0;background:black;padding:12px;text-align:center;border-bottom:2px solid red;z-index:100}
-.header b{font-size:22px;color:red}
-.tabs{display:flex;justify-content:center;gap:10px;margin-top:60px}
-.tab{padding:8px 20px;background:#222;border-radius:20px;cursor:pointer}
-.tab.active{background:red;color:white}
-.feed{max-width:420px;margin:10px auto;padding:0 10px}
-.videoCard{background:#111;border-radius:15px;margin-bottom:20px;overflow:hidden;border:1px solid #333}
-.videoCard video{width:100%;height:420px;object-fit:cover;background:black}
-.ytBox{width:100%;height:240px;background:#222;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;padding:15px;box-sizing:border-box}
-.ytBox img{width:100%;height:180px;object-fit:cover;border-radius:10px}
-.info{padding:12px;text-align:left}
-.userRow{display:flex;align-items:center;gap:10px}
-.avatar{width:40px;height:40px;background:red;border-radius:50%;text-align:center;line-height:40px;font-size:20px}
-.actions{display:flex;gap:10px;padding:10px 12px;font-size:16px;flex-wrap:wrap}
-.likeBtn{cursor:pointer;background:#222;padding:8px 14px;border-radius:20px;border:none;color:white}
-.likeBtn.liked{background:red}
-.commentBox{display:flex;gap:5px;padding:0 12px 12px}
-.commentBox input{flex:1;padding:10px;background:#222;border:none;color:white;border-radius:20px}
-.commentBox button{background:red;color:white;border:none;padding:10px 15px;border-radius:20px}
-.uploadBtn{position:fixed;bottom:20px;right:20px;background:red;color:white;width:60px;height:60px;border-radius:50%;font-size:30px;border:none;z-index:101;box-shadow:0 0 15px red}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;z-index:100;border-top:1px solid #333}
-.playBig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:60px;pointer-events:none}
-.videoWrap{position:relative}
+body{margin:0;font-family:sans-serif;background:#f0f0f0;padding-bottom:0}
+.top{background:#111;color:white;padding:10px;text-align:center;position:fixed;top:0;left:0;right:0;z-index:100}
+.top b{font-size:22px;color:#00ff88}
+.top b span{color:white}
+.searchBar{display:flex;gap:5px;padding:10px;background:white;margin-top:60px;position:sticky;top:55px;z-index:99;box-shadow:0 2px 5px #ccc}
+.searchBar input{flex:1;padding:12px;border:2px solid #00ff88;border-radius:25px;outline:none;font-size:15px}
+.searchBar button{background:#00ff88;border:none;padding:12px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
+.quick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:15px}
+.q{width:75px;background:white;border-radius:15px;padding:12px 5px;text-align:center;box-shadow:0 2px 5px #ccc;cursor:pointer}
+.q div{font-size:30px}
+.q p{margin:5px 0 0;font-size:12px;font-weight:bold}
+.frameWrap{padding:0 10px 20px}
+iframe{width:100%;height:550px;border:none;border-radius:15px;background:white;box-shadow:0 2px 10px #ccc}
+.card{background:white;margin:10px;border-radius:15px;padding:15px;box-shadow:0 2px 5px #ccc}
+.btn{padding:10px 15px;border:none;border-radius:20px;margin:5px;cursor:pointer;font-weight:bold}
+.green{background:#00ff88}
+.red{background:#ff3b30;color:white}
+.blue{background:#007bff;color:white}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;color:white;display:flex;justify-content:space-around;padding:12px;z-index:100}
+.bottom div{cursor:pointer;font-size:13px;text-align:center}
 </style>
 </head>
 <body>
-<div class="header"><b>▶️ MINI <span style="color:white">TUBE</span></b><br><span style="font-size:12px;color:#aaa">TikTok + YouTube = Mini Tube - FIXED</span></div>
+<div class="top"><b>🌐 MINI <span>BROWSER</span></b><br><span style="font-size:11px;color:#aaa">Fast - Safe - Sob Video Dekha Jabe!</span></div>
 
-<div class="tabs">
-<div class="tab active" id="tabAll" onclick="showTab('all')">🔥 For You</div>
-<div class="tab" id="tabDemo" onclick="showTab('demo')">🎬 Demo Video</div>
-<div class="tab" id="tabYt" onclick="showTab('yt')">▶️ YouTube</div>
-</div>
-
-<div class="feed" id="feed">
-
-<!-- DEMO 1 - 100% WORKING -->
-<div class="videoCard" data-type="demo">
-<div class="videoWrap">
-<video src="https://www.w3schools.com/html/mov_bbb.mp4" controls preload="metadata" playsinline poster="https://www.w3schools.com/html/img_girl.jpg"></video>
-</div>
-<div class="info">
-<div class="userRow"><div class="avatar">🐰</div><div><b>@hacker199</b><br><span style="font-size:12px;color:#aaa">Big Buck Bunny - Demo - Ebar Cholbe!</span></div></div>
-<p>🔥 Mini Tube er Prothom Video! Play Chap Daw!</p>
-</div>
-<div class="actions">
-<button class="likeBtn" onclick="likeThis(this)">❤️ <span>125</span></button>
-<button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="shareThis()">↗️ Share</button>
-</div>
-<div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
-<p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Nice video vai! 🔥</p>
+<div class="searchBar">
+<input id="searchInput" placeholder="🔍 Search Koro ba Link Daw... Example: youtube.com" onkeypress="if(event.key=='Enter') doSearch()">
+<button onclick="doSearch()">Go ➡️</button>
 </div>
 
-<!-- DEMO 2 - FLOWER VIDEO - 100% WORKING -->
-<div class="videoCard" data-type="demo">
-<video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls preload="metadata" playsinline></video>
-<div class="info">
-<div class="userRow"><div class="avatar">🌸</div><div><b>@mini_tube_official</b><br><span style="font-size:12px;color:#aaa">Flower Video - Demo</span></div></div>
-<p>🌸 Demo Video 2 - Eita 100% Cholbe!</p>
-</div>
-<div class="actions">
-<button class="likeBtn" onclick="likeThis(this)">❤️ <span>89</span></button>
-<button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="shareThis()">↗️ Share</button>
-</div>
-<div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
-<p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Osthir hoiche!</p>
+<div class="quick">
+<div class="q" onclick="openSite('https://www.youtube.com','YouTube')"><div>▶️</div><p>YouTube</p></div>
+<div class="q" onclick="openSite('https://www.tiktok.com','TikTok')"><div>🎵</div><p>TikTok</p></div>
+<div class="q" onclick="openSite('https://www.facebook.com','Facebook')"><div>📘</div><p>Facebook</p></div>
+<div class="q" onclick="openSite('https://www.google.com','Google')"><div>🔍</div><p>Google</p></div>
+<div class="q" onclick="openSite('https://www.instagram.com','Instagram')"><div>📸</div><p>Insta</p></div>
+<div class="q" onclick="openSite('https://www.wikipedia.org','Wikipedia')"><div>📚</div><p>Wiki</p></div>
+<div class="q" onclick="openSite('https://www.x.com','X')"><div>𝕏</div><p>X</p></div>
+<div class="q" onclick="openSite('https://www.bdnews24.com','News')"><div>📰</div><p>News</p></div>
 </div>
 
-<!-- DEMO 3 - W3Schools Bear -->
-<div class="videoCard" data-type="demo">
-<video src="https://www.w3schools.com/html/movie.mp4" controls preload="metadata" playsinline></video>
-<div class="info">
-<div class="userRow"><div class="avatar">🐻</div><div><b>@mister_hacker</b><br><span style="font-size:12px;color:#aaa">Bear Video - Demo</span></div></div>
-<p>💀 Hacker199 er Mini Tube - Follow Dio!</p>
-</div>
-<div class="actions">
-<button class="likeBtn" onclick="likeThis(this)">❤️ <span>210</span></button>
-<button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="shareThis()">↗️ Share</button>
-</div>
-<div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
-<p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Best app!</p>
+<div class="card" style="text-align:center">
+<b id="currentTitle">🏠 Home - Mini Browser e Tomake Welcome!</b>
+<p style="font-size:13px;color:#555">Uporer Search e Likho, Ba Nicher Button e Chap Daw! Sob Site Khulbe!</p>
+<button class="btn green" onclick="openSite('https://www.youtube.com','YouTube - Sob Video Dekho')">▶️ YouTube Khulo</button>
+<button class="btn blue" onclick="openSite('https://www.tiktok.com','TikTok - Sob Video Dekho')">🎵 TikTok Khulo</button>
+<br>
+<button class="btn" style="background:#ffcc00" onclick="goHome()">🏠 Home</button>
+<button class="btn red" onclick="uploadVideo()">⬆️ Video Upload</button>
 </div>
 
-<!-- YOUTUBE 1 - CLICK TO OPEN IN YOUTUBE APP -->
-<div class="videoCard" data-type="yt">
-<div class="ytBox" onclick="openYT('https://youtu.be/aqz-KE-bpKQ')">
-<img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg">
-<div style="font-size:40px;margin-top:-110px">▶️</div>
-<p style="margin-top:60px;font-size:13px">▶️ YouTube e Dekhte Chap Daw - YouTube App e Khulbe!</p>
-</div>
-<div class="info">
-<div class="userRow"><div class="avatar">▶️</div><div><b>@youtube</b><br><span style="font-size:12px;color:#aaa">Big Buck Bunny - YouTube</span></div></div>
-<p>▶️ Eita YouTube Video! Chap Dile YouTube App e Cholbe - Block Hoibo Na!</p>
-</div>
-<div class="actions">
-<button class="likeBtn" onclick="likeThis(this)">❤️ <span>1.2K</span></button>
-<button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="openYT('https://youtu.be/aqz-KE-bpKQ')">▶️ YouTube e Dekho</button>
-</div>
-<div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
-<p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 YouTube video o chole!</p>
+<div class="frameWrap">
+<iframe id="myFrame" src="https://www.youtube.com"></iframe>
+<p style="text-align:center;font-size:12px;color:#777">👆 Uporer Browser e Sob Video Dekha Jabe! Jodi kono site na khule, tahole <b>Open in New Tab</b> e chap daw!</p>
+<center><button class="btn blue" onclick="openExternal()">↗️ Open in New Tab / Browser</button></center>
 </div>
 
-<!-- YOUTUBE 2 -->
-<div class="videoCard" data-type="yt">
-<div class="ytBox" onclick="openYT('https://youtu.be/jfKfPfyJRdk')">
-<img src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg">
-<div style="font-size:40px;margin-top:-110px">▶️</div>
-<p style="margin-top:60px;font-size:13px">▶️ YouTube e Dekhte Chap Daw!</p>
-</div>
-<div class="info">
-<div class="userRow"><div class="avatar">🎵</div><div><b>@music</b><br><span style="font-size:12px;color:#aaa">Music Video - YouTube</span></div></div>
-<p>🎵 YouTube er Gaan - Mini Tube e!</p>
-</div>
-<div class="actions">
-<button class="likeBtn" onclick="likeThis(this)">❤️ <span>999</span></button>
-<button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="openYT('https://youtu.be/jfKfPfyJRdk')">▶️ YouTube e Dekho</button>
-</div>
-<div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
-<p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Gaan ta sei!</p>
+<div class="card">
+<b>🔥 Trending - Chap Dilei Khulbe!</b><br><br>
+<button class="btn green" onclick="doSearchDirect('Bangla Natok')">🎬 Bangla Natok</button>
+<button class="btn green" onclick="doSearchDirect('Bangla Song')">🎵 Bangla Gaan</button>
+<button class="btn green" onclick="doSearchDirect('Funny Video')">😂 Funny Video</button>
+<button class="btn green" onclick="doSearchDirect('Cricket Live')">🏏 Cricket Live</button>
+<button class="btn green" onclick="doSearchDirect('TikTok Funny')">🎵 TikTok Funny</button>
 </div>
 
-<!-- YOUTUBE 3 -->
-<div class="videoCard" data-type="yt">
-<div class="ytBox" onclick="openYT('https://youtu.be/LXb3EKWsInQ')">
-<img src="https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg">
-<div style="font-size:40px;margin-top:-110px">▶️</div>
-<p style="margin-top:60px;font-size:13px">▶️ YouTube e Dekhte Chap Daw!</p>
-</div>
-<div class="info">
-<div class="userRow"><div class="avatar">🌍</div><div><b>@nature</b><br><span style="font-size:12px;color:#aaa">Nature - YouTube</span></div></div>
-<p>🌍 Nature Video - YouTube theke!</p>
-</div>
-<div class="actions">
-<button class="likeBtn" onclick="likeThis(this)">❤️ <span>500</span></button>
-<button class="likeBtn" onclick="showComment(this)">💬 Comment</button>
-<button class="likeBtn" onclick="openYT('https://youtu.be/LXb3EKWsInQ')">▶️ YouTube e Dekho</button>
-</div>
-<div class="commentBox"><input placeholder="Comment Likho..."><button onclick="addComment(this)">Send</button></div>
-<p class="commentList" style="padding:0 12px 12px;text-align:left;font-size:13px;color:#aaa">💬 Sundor!</p>
-</div>
+<div style="height:60px"></div>
 
-</div>
-
-<button class="uploadBtn" onclick="uploadVideo()">+</button>
-
-<div class="bottomNav">
-<div onclick="showTab('all')">🏠 Home</div>
-<div onclick="showTab('demo')">🎬 Demo</div>
-<div onclick="showTab('yt')">▶️ YouTube</div>
-<div onclick="alert('Profile pore asbe vai!')">👤 Profile</div>
+<div class="bottom">
+<div onclick="goHome()">🏠<br>Home</div>
+<div onclick="openSite('https://www.youtube.com','YouTube')">▶️<br>YouTube</div>
+<div onclick="openSite('https://www.tiktok.com','TikTok')">🎵<br>TikTok</div>
+<div onclick="doSearchDirect('')">🔍<br>Search</div>
+<div onclick="uploadVideo()">⬆️<br>Upload</div>
 </div>
 
 <script>
-function showTab(type){
-document.getElementById("tabAll").classList.remove("active");
-document.getElementById("tabDemo").classList.remove("active");
-document.getElementById("tabYt").classList.remove("active");
-if(type=="all") document.getElementById("tabAll").classList.add("active");
-if(type=="demo") document.getElementById("tabDemo").classList.add("active");
-if(type=="yt") document.getElementById("tabYt").classList.add("active");
-var cards=document.querySelectorAll(".videoCard");
-for(var i=0;i<cards.length;i++){
-if(type=="all") cards[i].style.display="block";
-else if(cards[i].getAttribute("data-type")==type) cards[i].style.display="block";
-else cards[i].style.display="none";
+var currentUrl="https://www.youtube.com";
+function doSearch(){
+var v=document.getElementById("searchInput").value.trim();
+if(v==""){alert("Kichu Likho Vai! Example: youtube.com / funny video");return;}
+doSearchDirect(v);
 }
+function doSearchDirect(v){
+if(v=="") v=document.getElementById("searchInput").value.trim();
+if(v==""){v="youtube";}
+var url="";
+if(v.includes(".com")||v.includes(".org")||v.includes("http")||v.includes("www.")){
+if(!v.startsWith("http")) v="https://"+v;
+url=v;
+}else{
+url="https://www.google.com/search?q="+encodeURIComponent(v);
+}
+openSite(url,"Search: "+v);
+}
+function openSite(url,title){
+currentUrl=url;
+document.getElementById("currentTitle").innerText="🌐 "+title;
+var f=document.getElementById("myFrame");
+try{f.src=url;}catch(e){window.open(url,"_blank");}
+document.getElementById("myFrame").scrollIntoView({behavior:"smooth"});
+}
+function openExternal(){
+window.open(currentUrl,"_blank");
+alert("✅ Notun Tab e Khulche Vai!");
+}
+function goHome(){
+openSite("https://www.youtube.com","Home - YouTube");
+document.getElementById("searchInput").value="";
 window.scrollTo(0,0);
 }
-function likeThis(btn){
-if(btn.classList.contains("liked")){btn.classList.remove("liked");}
-else{btn.classList.add("liked");alert("❤️ Like Hoiche! Thanks Vai!");}
-}
-function showComment(btn){alert("Niche Comment Likho Vai!");}
-function shareThis(){
-if(navigator.share){navigator.share({title:"Mini Tube",text:"Dekho Mini Tube!",url:window.location.href});}
-else{alert("Link Copy Koro: "+window.location.href);}
-}
-function addComment(btn){
-var input=btn.parentElement.querySelector("input");
-var txt=input.value;
-if(txt==""){alert("Comment Likho Age!");return;}
-var card=btn.closest(".videoCard");
-var list=card.querySelector(".commentList");
-list.innerHTML+=" <br>💬 You: "+txt;
-input.value="";
-alert("✅ Comment Post Hoiche!");
-}
-function openYT(url){window.open(url,"_blank");}
 function uploadVideo(){
-var link=prompt("Tomar YouTube Video er Link Daw (Example: https://youtu.be/...) - Ami Add Koira Dimu!");
-if(link){alert("✅ Video Upload Hoiche! (Demo) - Link: "+link);}
+var choice=confirm("Video Upload Korte Chao?\\nOK = YouTube e Upload\\nCancel = TikTok e Upload");
+if(choice){window.open("https://www.youtube.com/upload","_blank");}
+else{window.open("https://www.tiktok.com/upload","_blank");}
 }
 </script>
 </body>
-                                                                                                                  </html>
+  </html>
