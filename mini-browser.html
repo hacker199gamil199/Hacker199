@@ -1,0 +1,19 @@
+<html><body style="background:black;color:white;text-align:center;font-family:sans-serif">
+<h1>🌐 MINI BROWSER</h1>
+<p>Hoiche Vai! File Save Hoiche!</p>
+<input id="s" placeholder="Search..." style="padding:12px;width:80%;border-radius:20px">
+<br><br>
+<button onclick="search()" style="padding:12px 25px;background:#00ff88;border:none;border-radius:20px;font-weight:bold">Search</button>
+<br><br>
+<button onclick="window.open('https://www.youtube.com','_blank')" style="padding:12px 20px;background:red;color:white;border:none;border-radius:20px">▶️ YouTube</button>
+<button onclick="window.open('https://www.tiktok.com','_blank')" style="padding:12px 20px;background:black;color:white;border:1px solid white;border-radius:20px">🎵 TikTok</button>
+<br><br>
+<iframe id="f" src="https://www.youtube.com" style="width:95%;height:400px;border:none;border-radius:15px;background:white"></iframe>
+<script>
+function search(){
+var v=document.getElementById("s").value;
+if(v==""){alert("Kichu Likho!");return;}
+document.getElementById("f").src="https://www.google.com/search?q="+v;
+}
+</script>
+</body></html>
